@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<!--
+    File:    index.html
+    Folder:  new-personal-brand-site/tools/
+    Route:   /tools
+
+    Purpose: Index of the Tools section. Lists each tool with a one-line
+             description. Add a new tool by adding one list item below.
+
+    Unlisted: this section is not linked from the public pages, is left out
+             of sitemap.xml, and is marked noindex here and in vercel.json.
+             Anyone with the link can open it. It is not password protected.
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+
+    <title>Tools | Derek Engles</title>
+
+    <!-- Inter, medium through extra bold -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/css/tools.css">
+
+    <link rel="icon" type="image/png" href="/images/new-favicon.png">
+    <link rel="apple-touch-icon" href="/images/new-favicon.png">
+</head>
+<body>
+    <header class="tools-bar">
+        <nav class="tools-shell" aria-label="Breadcrumb">
+            <ol class="tools-crumbs">
+                <li><a href="/">Derek Engles</a></li>
+                <li aria-current="page">Tools</li>
+            </ol>
+        </nav>
+    </header>
+
+    <main class="tools-shell tools-main">
+        <div class="page-head">
+            <h1 class="page-title">Tools</h1>
+            <p class="page-lede">A private workbench. Each tool runs in the browser and keeps what you type on this device.</p>
+        </div>
+
+        <ul class="leader-list">
+            <li>
+                <a class="leader-link" href="/tools/texteditor">
+                    <span class="leader-name">Text editor</span>
+                    <span class="leader-dots" aria-hidden="true"></span>
+                    <span class="leader-description">Style a post and size it for every platform</span>
+                </a>
+            </li>
+        </ul>
+    </main>
+
+    <footer class="tools-footer">
+        <div class="tools-shell">
+            <p>Unlisted section of derekengles.com.</p>
+        </div>
+    </footer>
+</body>
+</html>

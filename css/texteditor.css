@@ -1,0 +1,534 @@
+/* ============================================
+   File:    texteditor.css
+   Folder:  new-personal-brand-site/css/
+   Route:   /tools/texteditor
+
+   Purpose: Layout and components for the Text editor tool. Loaded after
+            tools.css and uses its design tokens. Nothing here applies to any
+            other page.
+
+   Approach: mobile-first. One column by default, two columns from 960px.
+
+   TABLE OF CONTENTS:
+   1. Bench Layout
+   2. Editor Pane
+   3. Toolbar
+   4. Symbols Panel
+   5. Draft Field
+   6. Editor Footer
+   7. House Style Checks
+   8. Preview
+   9. Platform Ledger
+   10. Responsive: Tablet (768px and up)
+   11. Responsive: Desktop (960px and up)
+   ============================================ */
+
+/* ============================================
+   1. BENCH LAYOUT
+   ============================================ */
+.bench {
+    display: grid;
+    gap: var(--space-7);
+}
+
+.bench-write,
+.bench-read {
+    min-width: 0;
+}
+
+/* ============================================
+   2. EDITOR PANE
+   The one heavy border on the page. Everything else is a hairline.
+   ============================================ */
+.editor {
+    background-color: var(--color-surface);
+    border: 1.5px solid var(--color-ink);
+    border-radius: var(--radius-pane);
+}
+
+.editor:focus-within {
+    border-color: var(--color-cobalt);
+}
+
+/* ============================================
+   3. TOOLBAR
+   ============================================ */
+.editor-toolbar {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
+    padding: var(--space-2);
+    border-bottom: 1px solid var(--color-rule);
+}
+
+.toolbar-group {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+
+.tool-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 0;
+    border-radius: var(--radius-control);
+    background-color: transparent;
+    font-size: var(--text-base);
+    font-weight: var(--weight-bold);
+    line-height: 1;
+    cursor: pointer;
+}
+
+.tool-button:hover {
+    background-color: var(--color-cobalt-wash);
+}
+
+.tool-button[aria-pressed='true'],
+.tool-button[aria-expanded='true'] {
+    background-color: var(--color-ink);
+    color: var(--color-surface);
+}
+
+.tool-button:disabled {
+    background-color: transparent;
+    color: var(--color-rule);
+    cursor: default;
+}
+
+.tool-button-wide {
+    width: auto;
+    padding-inline: var(--space-3);
+    font-size: var(--text-small);
+    font-weight: var(--weight-semibold);
+}
+
+.tool-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.glyph-bold {
+    font-weight: var(--weight-extrabold);
+}
+
+.glyph-italic {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    font-size: 1.125rem;
+}
+
+.glyph-underline {
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+}
+
+.glyph-strike {
+    text-decoration: line-through;
+}
+
+.glyph-mono {
+    font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+    font-weight: var(--weight-medium);
+}
+
+/* ============================================
+   4. SYMBOLS PANEL
+   Anchored to the toolbar, not to its button, so it always opens inside
+   the editor pane and can never run off the side of a small screen.
+   ============================================ */
+.symbols-panel {
+    position: absolute;
+    z-index: 10;
+    top: calc(100% + var(--space-1));
+    left: var(--space-2);
+    width: min(21rem, calc(100% - 2 * var(--space-2)));
+    padding: var(--space-3);
+    background-color: var(--color-surface);
+    border: 1.5px solid var(--color-ink);
+    border-radius: var(--radius-pane);
+}
+
+.symbols-panel[hidden] {
+    display: none;
+}
+
+.symbols-heading {
+    margin-bottom: var(--space-1);
+    font-size: var(--text-small);
+    font-weight: var(--weight-bold);
+}
+
+.symbols-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(2.25rem, 1fr));
+    gap: 2px;
+}
+
+.symbols-grid + .symbols-heading {
+    margin-top: var(--space-3);
+}
+
+.symbol-button {
+    height: 2.25rem;
+    border: 0;
+    border-radius: var(--radius-control);
+    background-color: transparent;
+    font-size: 1.0625rem;
+    font-weight: var(--weight-medium);
+    cursor: pointer;
+}
+
+.symbol-button:hover {
+    background-color: var(--color-cobalt-wash);
+}
+
+/* ============================================
+   5. DRAFT FIELD
+   Height is set by the script so the field grows with the text and the
+   page scrolls instead of the field.
+   ============================================ */
+.editor-input {
+    display: block;
+    width: 100%;
+    min-height: 18rem;
+    padding: var(--space-4);
+    border: 0;
+    background-color: transparent;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    resize: none;
+    overflow: hidden;
+    outline: none;
+}
+
+.editor-input::placeholder {
+    color: var(--color-muted);
+    opacity: 1;
+}
+
+/* ============================================
+   6. EDITOR FOOTER
+   ============================================ */
+.editor-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4);
+    border-top: 1px solid var(--color-rule);
+}
+
+.editor-status {
+    flex: 1 1 14rem;
+    font-size: var(--text-small);
+    color: var(--color-muted);
+}
+
+.editor-actions {
+    display: flex;
+    gap: var(--space-2);
+    margin-left: auto;
+}
+
+/* ============================================
+   7. HOUSE STYLE CHECKS
+   ============================================ */
+.checks {
+    margin-top: var(--space-6);
+}
+
+.checks-empty {
+    margin-top: var(--space-2);
+    color: var(--color-muted);
+}
+
+.checks-list {
+    margin-top: var(--space-3);
+    border-top: 1.5px solid var(--color-ink);
+}
+
+.checks-list[hidden] {
+    display: none;
+}
+
+.check {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+    padding-block: var(--space-3);
+    border-bottom: 1px solid var(--color-rule);
+}
+
+.check-text {
+    flex: 1 1 16rem;
+}
+
+.check-title {
+    font-weight: var(--weight-bold);
+    color: var(--color-claret);
+}
+
+.check-detail {
+    font-size: var(--text-small);
+    color: var(--color-muted);
+}
+
+.check-actions {
+    display: flex;
+    gap: var(--space-2);
+}
+
+/* ============================================
+   8. PREVIEW
+   ============================================ */
+.preview-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-bottom: var(--space-3);
+}
+
+.segmented {
+    display: inline-flex;
+    padding: 2px;
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius-control);
+    background-color: var(--color-surface);
+}
+
+.segmented button {
+    padding: var(--space-1) var(--space-3);
+    border: 0;
+    border-radius: 2px;
+    background-color: transparent;
+    font-size: var(--text-small);
+    font-weight: var(--weight-semibold);
+    color: var(--color-muted);
+    cursor: pointer;
+}
+
+.segmented button:hover {
+    color: var(--color-ink);
+}
+
+.segmented button[aria-pressed='true'] {
+    background-color: var(--color-ink);
+    color: var(--color-surface);
+}
+
+.post {
+    max-width: 34.5rem;
+    padding: var(--space-4);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-rule);
+    border-radius: 10px;
+    transition: max-width 160ms ease;
+}
+
+.preview[data-device='mobile'] .post {
+    max-width: 21.5rem;
+}
+
+.post-author {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-3);
+}
+
+.post-avatar {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    background-color: var(--color-ink);
+    color: var(--color-surface);
+    font-size: var(--text-small);
+    font-weight: var(--weight-extrabold);
+}
+
+.post-name {
+    font-weight: var(--weight-bold);
+    line-height: 1.25;
+}
+
+.post-headline {
+    font-size: 0.8125rem;
+    line-height: 1.35;
+    color: var(--color-muted);
+}
+
+.post-body {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.post-body.is-empty {
+    color: var(--color-muted);
+}
+
+.post-link {
+    color: var(--color-cobalt);
+    font-weight: var(--weight-semibold);
+}
+
+.post-more {
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: inherit;
+    font-weight: var(--weight-semibold);
+    color: var(--color-muted);
+    cursor: pointer;
+}
+
+.post-more:hover {
+    color: var(--color-ink);
+    text-decoration: underline;
+}
+
+.preview-note {
+    margin-top: var(--space-3);
+    font-size: var(--text-small);
+    color: var(--color-muted);
+}
+
+/* ============================================
+   9. PLATFORM LEDGER
+   Platform, dotted leader, count. The selected row drives the preview.
+   ============================================ */
+.ledger {
+    margin-top: var(--space-6);
+}
+
+.ledger-rows {
+    margin-top: var(--space-3);
+    border-top: 1.5px solid var(--color-ink);
+}
+
+.ledger-row {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-2);
+    padding-block: 0.5rem;
+    border-bottom: 1px solid var(--color-rule);
+    cursor: pointer;
+}
+
+.ledger-marker {
+    flex: none;
+    align-self: center;
+    width: 0.5rem;
+    height: 0.5rem;
+    background-color: transparent;
+}
+
+.ledger-row input:checked ~ .ledger-marker {
+    background-color: var(--color-cobalt);
+}
+
+.ledger-name {
+    font-weight: var(--weight-semibold);
+}
+
+.ledger-row input:checked ~ .ledger-name {
+    font-weight: var(--weight-extrabold);
+}
+
+.ledger-row:hover .ledger-name {
+    color: var(--color-cobalt);
+}
+
+.ledger-row input:focus-visible ~ .ledger-name {
+    outline: 2px solid var(--color-cobalt);
+    outline-offset: 3px;
+}
+
+.ledger-leader {
+    flex: 1 1 auto;
+    min-width: var(--space-5);
+    border-bottom: 2px dotted var(--color-rule);
+    transform: translateY(-0.3em);
+}
+
+.ledger-count {
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--weight-bold);
+    white-space: nowrap;
+}
+
+.ledger-limit {
+    font-weight: var(--weight-medium);
+    color: var(--color-muted);
+}
+
+.ledger-row[data-over='true'] .ledger-name,
+.ledger-row[data-over='true'] .ledger-count,
+.ledger-row[data-over='true'] .ledger-limit {
+    color: var(--color-claret);
+}
+
+.ledger-note {
+    margin-top: var(--space-3);
+    font-size: var(--text-small);
+    color: var(--color-muted);
+}
+
+/* ============================================
+   10. RESPONSIVE: TABLET (768px AND UP)
+   ============================================ */
+@media (min-width: 768px) {
+    .editor-input {
+        min-height: 22rem;
+        padding: var(--space-5);
+    }
+
+    .editor-footer {
+        padding-left: var(--space-5);
+    }
+
+    /* Enough room for one row, so the groups get dividers. */
+    .editor-toolbar {
+        column-gap: 0;
+    }
+
+    .toolbar-group + .toolbar-group {
+        margin-left: var(--space-2);
+        padding-left: var(--space-2);
+        border-left: 1px solid var(--color-rule);
+    }
+}
+
+/* ============================================
+   11. RESPONSIVE: DESKTOP (960px AND UP)
+   The preview column stays in view while a long draft scrolls.
+   ============================================ */
+@media (min-width: 960px) {
+    .bench {
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+        align-items: start;
+    }
+
+    .bench-read {
+        position: sticky;
+        top: var(--space-5);
+    }
+}
